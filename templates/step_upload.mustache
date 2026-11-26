@@ -1,0 +1,64 @@
+{{!
+    @template tool_questia/step_upload
+
+    Upload step template.
+}}
+
+<div class="card">
+    <div class="card-body">
+        <h3 class="card-title">{{#str}}upload_title, tool_questia{{/str}}</h3>
+        <p class="card-text text-muted">{{#str}}upload_description, tool_questia{{/str}}</p>
+
+        {{! Drag and drop area }}
+        <div id="upload-dropzone" class="upload-dropzone border rounded p-5 text-center mb-3"
+             role="button" tabindex="0" aria-label="{{#str}}upload_dragdrop, tool_questia{{/str}}">
+            <div class="upload-icon mb-3">
+                {{#pix}}i/upload, core{{/pix}}
+            </div>
+            <p class="upload-text mb-2">{{#str}}upload_dragdrop, tool_questia{{/str}}</p>
+            <p class="text-muted small">{{#str}}upload_supported, tool_questia{{/str}}</p>
+            <p class="text-muted small">{{#str}}upload_maxsize, tool_questia{{/str}}</p>
+            <input type="file" id="upload-input" class="d-none"
+                   accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        </div>
+
+        {{! File info (hidden until file selected) }}
+        <div id="upload-fileinfo" class="alert alert-info align-items-center justify-content-between" style="display: none !important;">
+            <div>
+                <strong id="upload-filename"></strong>
+                <span id="upload-filesize" class="text-muted ml-2"></span>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="upload-replace-btn">
+                {{#str}}upload_replace, tool_questia{{/str}}
+            </button>
+        </div>
+
+        {{! Prompt override for the current document }}
+        <div class="form-group mt-4">
+            <label for="system-prompt"><strong>{{#str}}upload_systemprompt, tool_questia{{/str}}</strong></label>
+            <textarea id="system-prompt" class="form-control" rows="14" spellcheck="false"
+                      aria-describedby="system-prompt-help">{{systemprompt}}</textarea>
+            <small id="system-prompt-help" class="form-text text-muted">
+                {{#str}}upload_systemprompt_desc, tool_questia{{/str}}
+            </small>
+        </div>
+
+        {{! Upload progress bar }}
+        <div id="upload-progress" class="d-none mb-3">
+            <div class="progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"
+                     style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        {{! Error display }}
+        <div id="upload-error" class="d-none alert alert-danger"></div>
+
+        {{! Process button }}
+        <div class="text-right mt-3">
+            <button type="button" class="btn btn-primary" id="upload-process-btn" disabled>
+                {{#str}}upload_process, tool_questia{{/str}}
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+{{!
+    @template tool_questia/step_import
+
+    Import results step template.
+}}
+
+<div class="card">
+    <div class="card-body">
+        <h3 class="card-title">{{#str}}import_title, tool_questia{{/str}}</h3>
+
+        {{! Import progress (shown during import) }}
+        <div id="import-progress-container" class="d-none text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">{{#str}}import_inprogress, tool_questia{{/str}}</span>
+            </div>
+            <p class="mt-2 text-muted">{{#str}}import_inprogress, tool_questia{{/str}}</p>
+        </div>
+
+        {{! Import report }}
+        <div id="import-report" class="d-none">
+            {{! Status alert }}
+            <div id="import-status-alert" class="alert mb-4"></div>
+
+            {{! Report table }}
+            <h4>{{#str}}import_report, tool_questia{{/str}}</h4>
+            <table class="table table-bordered" id="import-report-table">
+                <tbody>
+                    <tr>
+                        <th>{{#str}}import_report_total, tool_questia{{/str}}</th>
+                        <td id="report-total">0</td>
+                    </tr>
+                    <tr>
+                        <th>{{#str}}import_report_imported, tool_questia{{/str}}</th>
+                        <td id="report-imported" class="text-success">0</td>
+                    </tr>
+                    <tr>
+                        <th>{{#str}}import_report_rejected, tool_questia{{/str}}</th>
+                        <td id="report-rejected" class="text-danger">0</td>
+                    </tr>
+                    <tr>
+                        <th>{{#str}}import_report_time, tool_questia{{/str}}</th>
+                        <td id="report-time">0s</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            {{! Link to question bank }}
+            <div id="import-link-container" class="alert alert-info mt-3">
+                <i class="fa fa-external-link"></i>
+                <a id="import-questionbank-link" href="#" target="_blank">
+                    Ver questões importadas no Banco de Questões
+                </a>
+            </div>
+
+            {{! Errors list }}
+            <div id="import-errors-container" class="d-none mt-3">
+                <h5 class="text-danger">Errors</h5>
+                <ul id="import-errors-list" class="list-group"></ul>
+            </div>
+
+            {{! Start over button }}
+            <div class="text-center mt-4">
+                <button type="button" class="btn btn-primary" id="import-restart-btn">
+                    {{#str}}review_back, tool_questia{{/str}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

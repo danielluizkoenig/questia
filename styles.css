@@ -1,0 +1,138 @@
+/* tool_questia styles */
+
+/* Step indicator */
+.step-indicator {
+    padding: 1rem 0;
+}
+
+.step-indicator .step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    background: #f8f9fa;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.step-indicator .step.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.step-indicator .step.completed {
+    background: #198754;
+    color: #fff;
+}
+
+.step-indicator .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.step-indicator .step.active .step-number,
+.step-indicator .step.completed .step-number {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.step-indicator .step-connector {
+    width: 40px;
+    height: 2px;
+    background: #dee2e6;
+    margin: 0 0.5rem;
+}
+
+.step-indicator .step-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Upload dropzone */
+.upload-dropzone {
+    border: 2px dashed #dee2e6 !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus {
+    border-color: #0d6efd !important;
+    background: #f0f7ff;
+}
+
+.upload-dropzone.dragover {
+    border-color: #198754 !important;
+    background: #f0fff4;
+    transform: scale(1.01);
+}
+
+.upload-dropzone .upload-icon img {
+    width: 48px;
+    height: 48px;
+    opacity: 0.5;
+}
+
+/* Questions table */
+#review-questions-table .table-success {
+    background-color: rgba(25, 135, 84, 0.1) !important;
+}
+
+#review-questions-table .table-danger {
+    background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+#review-questions-table code {
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#review-questions-table .btn-group-sm .btn {
+    padding: 0.15rem 0.4rem;
+    font-size: 0.75rem;
+}
+
+/* Processing spinner */
+#step-processing .spinner-border {
+    color: #0d6efd;
+}
+
+/* Import report */
+#import-report-table th {
+    width: 250px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .step-indicator {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .step-indicator .step-connector {
+        display: none;
+    }
+
+    .step-indicator .step-label {
+        font-size: 0.75rem;
+    }
+
+    #review-questions-table {
+        font-size: 0.85rem;
+    }
+}
