@@ -194,12 +194,11 @@ define(['core/ajax', 'core/notification', 'core/modal_factory', 'core/str'], fun
     };
 
     /**
-     * Populate category selects with hierarchy (for edit modal and new category parent).
-     * The main selector now uses autocomplete search.
+     * Populate the new category parent select with hierarchy.
+     * The main selector uses autocomplete search.
      */
     const populateCategorySelects = function() {
-        // Populate the edit modal and new category parent selects.
-        const selects = document.querySelectorAll('#edit-question-category, #new-category-parent');
+        const selects = document.querySelectorAll('#new-category-parent');
         selects.forEach(function(select) {
             while (select.options.length > 1) {
                 select.remove(1);
@@ -641,7 +640,6 @@ define(['core/ajax', 'core/notification', 'core/modal_factory', 'core/str'], fun
         const index = parseInt(document.getElementById('edit-question-index').value);
         const title = document.getElementById('edit-question-title').value.trim();
         let gift = document.getElementById('edit-question-gift').value.trim();
-        const category = document.getElementById('edit-question-category').value;
         const q = questions[index];
         if (!q) {
             return;
@@ -657,9 +655,6 @@ define(['core/ajax', 'core/notification', 'core/modal_factory', 'core/str'], fun
         q.title = gifttitle !== null ? gifttitle : title;
         q.gift = gift;
         markQuestionChanged(q);
-        if (category) {
-            q.categoryid = parseInt(category);
-        }
 
         // Clear validation for this question.
         if (validationResults[index]) {

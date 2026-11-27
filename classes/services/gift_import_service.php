@@ -42,8 +42,8 @@ class gift_import_service {
     /**
      * Import questions into the Moodle Question Bank.
      *
-     * @param array $questions Array of question data with 'gift' and optional 'title', 'categoryid'.
-     * @param int $categoryid Default target category ID.
+     * @param array $questions Array of question data with 'gift' and optional 'title'.
+     * @param int $categoryid Target category ID (applies to all questions).
      * @param int $contextid Context ID for the import.
      * @return array Import results.
      */
@@ -67,7 +67,7 @@ class gift_import_service {
             try {
                 $result = $this->import_single_question(
                     $question,
-                    $question['categoryid'] ?? $categoryid,
+                    $categoryid,
                     $context
                 );
 
